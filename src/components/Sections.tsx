@@ -7,6 +7,7 @@ import {
   FiGlobe,
   FiInstagram,
   FiMaximize2,
+  FiPlay,
   FiX,
 } from 'react-icons/fi';
 import { profile } from '../data/profile';
@@ -30,6 +31,8 @@ import cover10WebImg from '../assets/images/cover-10-website.png';
 import cover11WebImg from '../assets/images/cover-11-website.png';
 import cover12Img from '../assets/images/cover-12.png';
 import cover12FullImg from '../assets/images/cover-12-full-image.png';
+import cover13Img from '../assets/images/cover-13.png';
+import cover13FullVideo from '../assets/images/cover-13-full-video.mp4';
 
 import './Sections.css';
 
@@ -37,12 +40,13 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export interface WorkItem {
   id: number;
-  kind: 'image' | 'website';
+  kind: 'image' | 'video' | 'website';
   title: string;
   description: string;
   tags: readonly string[];
   cover: string;
   fullImage?: string;
+  fullVideo?: string;
   igUrl?: string;
   webUrl?: string;
   repoUrl?: string;
@@ -164,6 +168,15 @@ const WORK_ITEMS: readonly WorkItem[] = [
     cover: cover12Img,
     fullImage: cover12FullImg,
   },
+  {
+    id: 13,
+    kind: 'video',
+    title: 'PROJECT 13',
+    description: 'Educational motion video for Otosite',
+    tags: ['MOTION', 'REMOTION'],
+    cover: cover13Img,
+    fullVideo: cover13FullVideo,
+  },
 ];
 
 function normalizeDeg(deg: number) {
@@ -176,7 +189,7 @@ export function Projects() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
-  const [imgDimensions, setImgDimensions] = useState<{ w: number; h: number } | null>(null);
+  const [mediaDimensions, setMediaDimensions] = useState<{ w: number; h: number } | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -200,31 +213,35 @@ export function Projects() {
     [stepDeg]
   );
 
-  const openFullImageModal = (index: number) => {
+  const openMediaModal = (index: number) => {
     const item = WORK_ITEMS[index];
-    if (!item || item.kind !== 'image' || !item.fullImage) return;
-    rotateToSlot(index);
-    setImgDimensions(null);
-    setModalIndex(index);
+    if (!item) return;
+    if ((item.kind === 'image' && item.fullImage) || (item.kind === 'video' && item.fullVideo)) {
+      rotateToSlot(index);
+      setMediaDimensions(null);
+      setModalIndex(index);
+    }
   };
 
   const closeModal = () => {
     setModalIndex(null);
   };
 
-  // Navigasi antar project yang memiliki fullImage saja
-  const stepFullImageModal = useCallback(
+  // Navigasi antar project yang memiliki fullImage atau fullVideo saja
+  const stepMediaModal = useCallback(
     (dir: 1 | -1) => {
       if (modalIndex === null) return;
-      const imageIndices = WORK_ITEMS.map((item, idx) =>
-        item.kind === 'image' && item.fullImage ? idx : -1
+      const mediaIndices = WORK_ITEMS.map((item, idx) =>
+        (item.kind === 'image' && item.fullImage) || (item.kind === 'video' && item.fullVideo)
+          ? idx
+          : -1
       ).filter((idx) => idx !== -1);
 
-      const pos = imageIndices.indexOf(modalIndex);
+      const pos = mediaIndices.indexOf(modalIndex);
       if (pos === -1) return;
 
-      const nextIdx = imageIndices[(pos + dir + imageIndices.length) % imageIndices.length];
-      setImgDimensions(null);
+      const nextIdx = mediaIndices[(pos + dir + mediaIndices.length) % mediaIndices.length];
+      setMediaDimensions(null);
       setModalIndex(nextIdx);
       rotateToSlot(nextIdx);
     },
@@ -235,8 +252,8 @@ export function Projects() {
     const item = WORK_ITEMS[index];
     if (!item) return;
 
-    if (item.kind === 'image' && item.fullImage) {
-      openFullImageModal(index);
+    if ((item.kind === 'image' && item.fullImage) || (item.kind === 'video' && item.fullVideo)) {
+      openMediaModal(index);
       return;
     }
 
@@ -328,8 +345,8 @@ export function Projects() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowRight') stepFullImageModal(1);
-      if (e.key === 'ArrowLeft') stepFullImageModal(-1);
+      if (e.key === 'ArrowRight') stepMediaModal(1);
+      if (e.key === 'ArrowLeft') stepMediaModal(-1);
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -337,7 +354,7 @@ export function Projects() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [modalIndex, stepFullImageModal]);
+  }, [modalIndex, stepMediaModal]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     isDragging.current = true;
@@ -369,6 +386,10 @@ export function Projects() {
   const activeProject = WORK_ITEMS[activeIndex] ?? WORK_ITEMS[0];
   const activeIgUrl = activeProject.igUrl?.trim();
   const modalProject = modalIndex !== null ? WORK_ITEMS[modalIndex] : null;
+  const hasModalMedia =
+    modalProject &&
+    ((modalProject.kind === 'image' && Boolean(modalProject.fullImage)) ||
+      (modalProject.kind === 'video' && Boolean(modalProject.fullVideo)));
 
   const buildScallopedArc = () => {
     const cx = 500;
@@ -427,6 +448,7 @@ export function Projects() {
             {WORK_ITEMS.map((item, i) => {
               const isCenter = i === activeIndex;
               const isWeb = item.kind === 'website';
+              const isVideo = item.kind === 'video';
               return (
                 <div
                   key={item.id}
@@ -442,7 +464,9 @@ export function Projects() {
                     aria-label={
                       isWeb
                         ? `${item.title} — Website Project`
-                        : `Open full image of ${item.title}`
+                        : isVideo
+                          ? `Play video of ${item.title}`
+                          : `Open full image of ${item.title}`
                     }
                     onClick={() => {
                       if (dragMoved.current < 6) {
@@ -535,14 +559,16 @@ export function Projects() {
                       <FiInstagram />
                     </a>
                   )}
-                  {activeProject.fullImage && (
+                  {(activeProject.fullImage || activeProject.fullVideo) && (
                     <button
                       type="button"
                       className="works__icon-btn"
-                      aria-label="View full image"
-                      onClick={() => openFullImageModal(activeIndex)}
+                      aria-label={
+                        activeProject.kind === 'video' ? 'Play full video' : 'View full image'
+                      }
+                      onClick={() => openMediaModal(activeIndex)}
                     >
-                      <FiMaximize2 />
+                      {activeProject.kind === 'video' ? <FiPlay /> : <FiMaximize2 />}
                     </button>
                   )}
                 </>
@@ -552,9 +578,9 @@ export function Projects() {
         </div>
       </ScrollReveal>
 
-      {/* Pop-up Full Image */}
+      {/* Pop-up Full Image / Video */}
       {modalProject &&
-        modalProject.fullImage &&
+        hasModalMedia &&
         typeof document !== 'undefined' &&
         createPortal(
           <div
@@ -571,9 +597,9 @@ export function Projects() {
                     {String(modalProject.id).padStart(2, '0')} / {String(slotCount).padStart(2, '0')}
                   </span>
                   <h3 className="works-modal__title">{modalProject.title}</h3>
-                  {imgDimensions && (
+                  {mediaDimensions && (
                     <span className="works-modal__dim">
-                      {imgDimensions.w} × {imgDimensions.h}px
+                      {mediaDimensions.w} × {mediaDimensions.h}px
                     </span>
                   )}
                 </div>
@@ -582,7 +608,7 @@ export function Projects() {
                   <button
                     type="button"
                     className="works-modal__close"
-                    aria-label="Close full image"
+                    aria-label="Close modal"
                     onClick={closeModal}
                   >
                     <FiX />
@@ -594,28 +620,44 @@ export function Projects() {
                 <button
                   type="button"
                   className="works-modal__nav works-modal__nav--prev"
-                  aria-label="Previous image"
-                  onClick={() => stepFullImageModal(-1)}
+                  aria-label="Previous media"
+                  onClick={() => stepMediaModal(-1)}
                 >
                   <FiChevronLeft />
                 </button>
 
-                <img
-                  src={modalProject.fullImage}
-                  alt={modalProject.title}
-                  className="works-modal__img"
-                  draggable={false}
-                  onLoad={(e) => {
-                    const img = e.currentTarget;
-                    setImgDimensions({ w: img.naturalWidth, h: img.naturalHeight });
-                  }}
-                />
+                {modalProject.kind === 'video' && modalProject.fullVideo ? (
+                  <video
+                    key={modalProject.fullVideo}
+                    src={modalProject.fullVideo}
+                    poster={modalProject.cover}
+                    className="works-modal__img"
+                    controls
+                    autoPlay
+                    playsInline
+                    onLoadedMetadata={(e) => {
+                      const video = e.currentTarget;
+                      setMediaDimensions({ w: video.videoWidth, h: video.videoHeight });
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={modalProject.fullImage}
+                    alt={modalProject.title}
+                    className="works-modal__img"
+                    draggable={false}
+                    onLoad={(e) => {
+                      const img = e.currentTarget;
+                      setMediaDimensions({ w: img.naturalWidth, h: img.naturalHeight });
+                    }}
+                  />
+                )}
 
                 <button
                   type="button"
                   className="works-modal__nav works-modal__nav--next"
-                  aria-label="Next image"
-                  onClick={() => stepFullImageModal(1)}
+                  aria-label="Next media"
+                  onClick={() => stepMediaModal(1)}
                 >
                   <FiChevronRight />
                 </button>
