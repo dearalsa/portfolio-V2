@@ -1,0 +1,12 @@
+.sr {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--sr-delay, 0ms);
+  will-change: opacity, transform;
+}
+.sr--up { transform: translate3d(0, calc(38 * var(--u)), 0); }
+.sr--left { transform: translate3d(calc(-46 * var(--u)), 0, 0); }
+.sr--right { transform: translate3d(calc(46 * var(--u)), 0, 0); }
+.sr--zoom { transform: scale(0.92) translate3d(0, calc(24 * var(--u)), 0); }
+.sr.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .sr { opacity: 1; transform: none; } }

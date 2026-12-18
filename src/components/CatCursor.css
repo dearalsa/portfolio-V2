@@ -1,0 +1,77 @@
+@media (hover: hover) and (pointer: fine) {
+  html.has-cat-cursor,
+  html.has-cat-cursor *,
+  html.has-cat-cursor *::before,
+  html.has-cat-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+.cat-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+  margin-left: -12px;
+  margin-top: -10px;
+}
+
+.cat-cursor.is-visible {
+  opacity: 1;
+}
+
+.cat-cursor__inner {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+}
+
+.cat-cursor.is-interactive .cat-cursor__inner {
+  transform: scale(1.12);
+}
+
+.cat-cursor.is-pressed .cat-cursor__inner {
+  transform: scale(0.9);
+}
+
+.cat-cursor__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.12s ease;
+}
+
+/* Saat tidak hover tombol: tampilkan kucing, sembunyikan paw */
+.cat-cursor__img--idle {
+  opacity: 1;
+}
+
+.cat-cursor__img--hover {
+  opacity: 0;
+}
+
+/* Saat hover tombol/link: sembunyikan kucing, tampilkan paw */
+.cat-cursor.is-interactive .cat-cursor__img--idle {
+  opacity: 0;
+}
+
+.cat-cursor.is-interactive .cat-cursor__img--hover {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cat-cursor {
+    display: none !important;
+  }
+}

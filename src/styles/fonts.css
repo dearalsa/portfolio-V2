@@ -1,0 +1,20 @@
+@font-face { font-family: 'Aileron'; font-weight: 300; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/Aileron-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Aileron'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/Aileron-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Aileron'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/Aileron-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Aileron'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/Aileron-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Aileron'; font-weight: 800; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/Aileron-Heavy.woff2') format('woff2'); }
+@font-face { font-family: 'Aileron'; font-weight: 800; font-style: italic; font-display: swap;
+  src: url('../assets/fonts/Aileron-HeavyItalic.woff2') format('woff2'); }
+@font-face { font-family: 'CS Artesia Pixel'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('../assets/fonts/CSArtesiaPixel-Regular.woff2') format('woff2'); }
+@font-face {
+  font-family: Intro Rust; src: url(../assets/fonts/IntroRust.otf);
+}
+@font-face {
+  font-family: Ubuntu Mono; src: url(../assets/fonts/UbuntuMono-Regular.ttf);
+}

@@ -1,0 +1,471 @@
+/* Contact Section */
+.contact {
+  width: 100%;
+  padding: clamp(80px, 8vw, 120px) 0 120px;
+  box-sizing: border-box;
+}
+
+.folders {
+  container-type: inline-size;
+  width: min(1320px, calc(100vw - 120px));
+  max-width: none;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Folder Stage */
+.folders__stage {
+  --line: 1px solid var(--c-ink);
+
+  position: relative;
+  width: 100%;
+  height: max(520px, 76cqi);
+  box-sizing: border-box;
+}
+
+.folder {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* Folder Tab */
+ .folder__tab {
+  position: absolute;
+  left: 4cqi;
+  bottom: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  min-width: 19cqi;
+  height: 4cqi;
+  padding: 0 2.4cqi;
+  margin: 0;
+  background: var(--tab-bg);
+  color: inherit;
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 1.7cqi 1.7cqi 0 0;
+  font-family: inherit;
+  font-size: max(12px, 1.7cqi);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.folder__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--tab-bg);
+}
+
+.folder__body {
+  position: absolute;
+  inset: 0;
+  background: var(--tab-bg);
+  border: var(--line);
+  border-radius: 3cqi;
+
+  box-sizing: border-box;
+}
+
+/* Back Pink Folder */
+.folder--sheet {
+  --tab-bg: var(--c-pink);
+  z-index: 1;
+  top: 25cqi;
+  height: 43cqi;
+  color: var(--c-white);
+  transform: translateY(
+    calc(var(--p, 0) * -20.4cqi)
+  );
+  transition:
+    transform 0.85s cubic-bezier(0.3, 1.12, 0.5, 1);
+}
+
+.folder--sheet .folder__tab {
+  cursor: grab;
+}
+
+.is-dragging .folder--sheet {
+  transition: transform 0.2s ease-out;
+}
+
+.is-dragging .folder__tab,
+.is-dragging .contact__top {
+  cursor: grabbing;
+}
+
+/* Front Lilac Folder */
+.folder--front {
+  --tab-bg: var(--c-lilac);
+  z-index: 2;
+  top: 29.8cqi;
+  height: 43cqi;
+}
+
+/* Folder Nudge Animation */
+.is-nudge .folder--sheet {
+  animation: folder-nudge 0.5s ease-out;
+}
+
+@keyframes folder-nudge {
+  40% {
+    translate: 0 -1.2cqi;
+  }
+}
+
+/* Front Folder Content */
+.front__title,
+.front__sub,
+.front__hint {
+  position: absolute;
+  left: 4cqi;
+  margin: 0;
+}
+
+.front__title {
+  top: 4cqi;
+  display: flex;
+  flex-direction: column;
+  font-size: max(64px, 8.5cqi);
+  line-height: 0.9;
+  letter-spacing: 1;
+  font-family: Intro Rust;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.front__sub {
+  top: 21cqi;
+  max-width: 65cqi;
+  font-size: max(18px, 2.2cqi);
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+  color: var(--c-muted);
+}
+
+.front__hint {
+  bottom: 4cqi;
+  display: flex;
+  align-items: center;
+  gap: 1cqi;
+  font-family: Ubuntu Mono;
+  font-size: max(16px, 1.8cqi);
+  letter-spacing: -0.04em;
+}
+
+.front__paw {
+  display: inline-block;
+  animation: paw-pull 1.8s ease-in-out infinite;
+}
+
+@keyframes paw-pull {
+  0%, 55%, 100% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-0.7cqi) rotate(-14deg);
+  }
+}
+
+/* Contact Content Visibility */
+.contact__top,
+.contact__list {
+  opacity: clamp(0, calc(var(--p, 0) * 4), 1);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.is-open .contact__top,
+.is-open .contact__list {
+  pointer-events: auto;
+}
+
+/* Contact Header */
+.contact__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2cqi;
+  padding: 0 3.4cqi;
+  box-sizing: border-box;
+}
+
+.contact__heading {
+  margin: 0;
+  font-size: max(24px, 3cqi);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.075em;
+
+  text-transform: uppercase;
+}
+
+.contact__close {
+  height: 3.4cqi;
+  padding: 0 1.8cqi;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  border: var(--line);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: max(12px, 1.4cqi);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact__close:disabled {
+  cursor: default;
+}
+
+.folders__stage:not(.is-open) .contact__close {
+  visibility: hidden;
+}
+
+/* Contact Cards */
+.contact__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6cqi;
+  margin: 0;
+  padding: 1.2cqi 3.4cqi 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.contact__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.3cqi;
+  width: 100%;
+  height: 7cqi;
+  padding: 0 1.5cqi;
+  box-sizing: border-box;
+  background: var(--c-white);
+  color: var(--c-ink);
+  border: var(--line);
+  border-radius: 1.9cqi;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.contact__link:hover {
+  transform: translateY(-0.4cqi);
+  background: var(--c-yellow);
+}
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.6cqi;
+  height: 4.6cqi;
+  background: var(--c-pink);
+  color: var(--c-white);
+  border: var(--line);
+  border-radius: 50%;
+}
+
+.contact__icon svg {
+  width: 52%;
+  height: 52%;
+}
+
+.contact__text {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.contact__text strong {
+  font-size: max(10px, 1.8cqi);
+  font-family: Ubuntu Mono;
+  font-weight: 100;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.contact__text small {
+  overflow: hidden;
+  font-family: Ubuntu Mono;
+  font-size: max(13px, 1.5cqi);
+  color: var(--c-muted);
+  letter-spacing: -0.04em;
+  margin-top: 0.4cqi;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__go {
+  position: absolute;
+  top: 0.7cqi;
+  right: 1.1cqi;
+  font-size: max(12px, 1.5cqi);
+  font-weight: 700;
+}
+
+/* Accessibility */
+.folder__tab:focus-visible,
+.contact__close:focus-visible,
+.contact__link:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .contact {
+    padding: 75px 0 90px;
+  }
+
+  .folders {
+    width: calc(100vw - 48px);
+  }
+
+  .folders__stage {
+    height: max(500px, 76cqi);
+  }
+
+  .front__title {
+    font-size: max(42px, 8.5cqi);
+    font-family: Intro Rust;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .contact {
+    padding: 48px 0 110px;
+  }
+
+  .folders {
+    width: calc(100vw - 32px);
+  }
+
+  .folders__stage {
+    height: 420px;
+  }
+
+  .folder--sheet {
+    top: 195px;
+    height: 195px;
+    transform: translateY(
+      calc(var(--p, 0) * -145px)
+    );
+  }
+
+  .folder--front {
+    top: 230px;
+    height: 190px;
+  }
+
+  .folder__tab {
+    left: 20px;
+    min-width: 110px;
+    height: 30px;
+    padding: 0 14px;
+    justify-content: flex-start;
+    text-align: left;
+    border-radius: 12px 12px 0 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .folder__body {
+    border-radius: 20px;
+  }
+
+  .front__title {
+    top: 24px;
+    left: 22px;
+    font-size: clamp(32px, 9.2vw, 40px);
+    line-height: 0.92;
+  }
+
+  .front__sub {
+    top: 102px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .front__hint {
+    left: 22px;
+    bottom: 18px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .contact__top {
+    height: 12px;
+    padding: 0 14px;
+  }
+
+  .contact__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 4px 12px 0;
+  }
+
+  .contact__link {
+    height: 54px;
+    gap: 7px;
+    padding: 0 8px;
+    border-radius: 12px;
+  }
+
+  .contact__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .contact__text strong {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+
+  .contact__text small {
+    font-size: 9.5px;
+    margin-top: 2px;
+  }
+
+  .contact__go {
+    top: 4px;
+    right: 6px;
+    font-size: 10px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .front__paw,
+  .is-nudge .folder--sheet {
+    animation: none;
+  }
+
+  .folder--sheet,
+  .contact__link {
+    transition: none;
+  }
+}
