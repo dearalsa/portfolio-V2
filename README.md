@@ -1,45 +1,46 @@
 # Putri Salsabila — Portfolio
 
-Vite + React + TypeScript. Static site, ready for Vercel.
+Built with Vite, React, and TypeScript.
 
-## Run
+## Run Locally
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check + production build to dist/
-npm run preview   # serve the production build locally
+npm run dev       # Start development server
+npm run build     # Build for production
+npm run preview   # Preview production build
 ```
 
-## Deploy to Vercel
+## Live Website
 
-1. Push this folder to a Git repo and import it at vercel.com/new (Vite is auto-detected; `vercel.json` is included),
-   **or** run `npx vercel` inside this folder.
-2. Build command `npm run build`, output directory `dist` (already configured).
+Visit my portfolio: https://dearsalsa.pages.dev/
 
-## Edit content
+## Edit Content
 
-Everything lives in `src/data/profile.ts`:
+All portfolio content is managed in `src/data/profile.ts`, including:
+- `socials` — social media links.
+- `projects` — featured projects.
+- `certificates` — certificates and achievements.
+- Bio, nicknames, age, and greeting text.
 
-- `socials` — replace the placeholder GitHub / Instagram URLs.
-- `projects` and `certificates` — add objects and they appear automatically (empty = “coming soon” card).
-- bio, nicknames, age, greeting text.
+## Project Structure
 
-## Structure
-
-```
+```text
 src/
-  assets/{fonts,images}   woff2 fonts + optimized webp images
-  components/             Navbar, Hero, SearchBand, About, Chips, Sections, Reveal, Icons
-  hooks/                  useInView, useActiveSection
-  data/profile.ts         all site content
-  styles/                 fonts.css, tokens.css (palette + --u unit), global.css
+  assets/{fonts,images}
+  components/
+  hooks/
+  data/profile.ts
+  styles/
 ```
 
-## Responsive system
+## Responsive Design
 
-Sizes are written as `calc(N * var(--u))`. On desktop (≥900px) `--u` = viewport/994 (capped at 1440px), so the layout scales exactly like the 994px design artboard. Below 900px `--u` = viewport/390 and a separate mobile layout takes over. Change the palette in `src/styles/tokens.css`.
+The portfolio uses a responsive layout optimized for desktop and mobile devices, with a separate scaling system for each screen size.
 
 ## Fonts
 
-CS Artesia Pixel (demo font) is used only for “Putri Salsabila”; Aileron (CC0) for everything else. The Artesia file is the *Demo* version supplied with the design — check its license before commercial use.
+- CS Artesia Pixel (Demo) — used for the name "Putri Salsabila".
+- Aileron — used for the rest of the website.
+
+Note: Check the CS Artesia Pixel Demo font license before commercial use.
